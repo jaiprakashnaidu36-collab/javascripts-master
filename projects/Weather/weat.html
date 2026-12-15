@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./weath.css" />
+  <script src="./waether.js" defer></script>
+</head>
+<body>
+  <main class="app-container">
+    <!-- Search Bar -->
+    <form id="search-form" class="search-bar">
+      <input
+        type="text"
+        id="city-input"
+        placeholder="Search city (e.g., Bengaluru)..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="search-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </form>
+
+    <!-- Status States (Toggle the "hidden" class in JS) -->
+    <p id="error-message" class="error-message hidden">City not found. Please try again.</p>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span>Fetching weather...</span>
+    </div>
+
+    <!-- Weather Display -->
+    <section id="weather-card" class="weather-card">
+      <div class="location-header">
+        <h1 id="city-name">Bengaluru</h1>
+        <p id="region-country">Karnataka, India</p>
+        <span id="local-time" class="local-time">--:--</span>
+      </div>
+
+      <div class="main-weather">
+        <img
+          id="weather-icon"
+          src="https://cdn.weatherapi.com/weather/64x64/day/116.png"
+          alt="Weather condition icon"
+        />
+        <div class="temp-group">
+          <span id="temperature">--</span><span class="unit">°C</span>
+        </div>
+        <p id="condition-text" class="condition-text">Partly Cloudy</p>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Feels Like</span>
+          <span id="feels-like" class="detail-value">--°C</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Humidity</span>
+          <span id="humidity" class="detail-value">--%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Wind</span>
+          <span id="wind-speed" class="detail-value">-- km/h</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">UV Index</span>
+          <span id="uv-index" class="detail-value">--</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
